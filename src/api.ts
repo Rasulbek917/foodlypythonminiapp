@@ -1,4 +1,4 @@
-import type { Product } from './types'
+import type { Banner, Product } from './types'
 
 // .env da VITE_API_URL berilsa (masalan https://tunnel-domain/api) — bot bazasidan olinadi,
 // aks holda quyidagi demo mahsulotlar ishlatiladi.
@@ -32,4 +32,16 @@ async function fetchProducts(): Promise<Product[]> {
   }
 }
 
-export { API_URL, fetchProducts }
+async function fetchBanners(): Promise<Banner[]> {
+  if (!API_URL) return DEMO_BANNERS
+  try {
+    const res = await fetch(`${API_URL}/banners`, { signal: AbortSignal.timeout(5000) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const data = await res.json()
+    return data.banners?.filter((banner: Banner) => banner.title) ?? DEMO_BANNERS
+  } catch {
+    return DEMO_BANNERS
+  }
+}
+
+export { API_URL, fetchBanners, fetchProducts }

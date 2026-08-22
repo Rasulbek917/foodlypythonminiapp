@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
-import { fetchProducts } from './api'
+import { fetchBanners, fetchProducts } from './api'
 import BannerSlider from './components/BannerSlider'
 import CartBar from './components/CartBar'
 import ProductCard from './components/ProductCard'
 import SearchBar from './components/SearchBar'
-import type { CartItem, OrderData, Product } from './types'
+import type { Banner, CartItem, OrderData, Product } from './types'
 import { getWebApp } from './telegram'
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([])
+  const [banners, setBanners] = useState<Banner[]>([])
+  const [category, setCategory] = useState('Barchasi')
   const [query, setQuery] = useState('')
   const [cart, setCart] = useState<Record<number, number>>({})
   const [submitting, setSubmitting] = useState(false)
@@ -18,11 +20,15 @@ export default function App() {
     wa?.ready()
     wa?.expand()
     fetchProducts().then(setProducts)
+    fetchBanners().then(setBanners)
   }, [])
 
   const filtered = useMemo(
-    () => products.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase())),
-    [products, query],
+    () => products.filter((p) =>
+      (category === 'Barchasi' || p.category === category) &&
+      p.name.toLowerCase().includes(query.trim().toLowerCase()),
+    ),
+    [products, query, category],
   )
 
   const cartItems: CartItem[] = useMemo(
@@ -83,8 +89,16 @@ export default function App() {
         <h1>🥘 Oshxona</h1>
       </header>
 
-      <BannerSlider />
+      <BannerSlider banners={banners.length ? banners : undefined} />
       <SearchBar value={query} onChange={setQuery} />
+
+      <div className="categories">
+        {['Barchasi', ...new Set(products.map((p) => p.category || 'Boshqa'))].map((item) => (
+          <button key={item} className={category === item ? 'category category--active' : 'category'} onClick={() => setCategory(item)}>
+            {item}
+          </button>
+        ))}
+      </div>
 
       <div className="grid">
         {filtered.map((p) => (
