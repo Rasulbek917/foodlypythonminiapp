@@ -38,9 +38,9 @@ async function fetchBanners(): Promise<Banner[]> {
     const res = await fetch(`${API_URL}/banners`, { signal: AbortSignal.timeout(5000) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = await res.json()
-    return data.banners?.filter((banner: Banner) => banner.title) ?? DEMO_BANNERS
+    return data.banners?.filter((banner: Banner) => banner.title && banner.photo_url) ?? []
   } catch {
-    return DEMO_BANNERS
+    return []
   }
 }
 

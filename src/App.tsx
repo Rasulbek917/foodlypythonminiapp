@@ -87,7 +87,7 @@ export default function App() {
         <h1>🥘 Oshxona</h1>
       </header>
 
-      <BannerSlider banners={banners.length ? banners : undefined} />
+      <BannerSlider banners={banners} />
       <SearchBar value={query} onChange={setQuery} />
 
       <div className="grid">

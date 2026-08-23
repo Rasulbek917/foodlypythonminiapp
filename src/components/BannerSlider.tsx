@@ -8,6 +8,8 @@ interface Props {
 export default function BannerSlider({ banners = DEMO_BANNERS }: Props) {
   const [index, setIndex] = useState(0)
 
+  if (banners.length === 0) return null
+
   useEffect(() => {
     const t = setInterval(() => setIndex((i) => (i + 1) % banners.length), 4000)
     return () => clearInterval(t)
@@ -20,9 +22,7 @@ export default function BannerSlider({ banners = DEMO_BANNERS }: Props) {
           key={i}
           className={`banner__slide ${i === index ? 'banner__slide--active' : ''}`}
           style={{
-            background: b.photo_url
-              ? `linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)), url(${b.photo_url}) center / cover`
-              : b.gradient,
+            background: b.photo_url ? `url(${b.photo_url}) center / cover` : '#263238',
           }}
         >
           <div className="banner__title">{b.title}</div>
