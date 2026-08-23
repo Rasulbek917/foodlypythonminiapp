@@ -21,6 +21,7 @@ export default function ProductCard({ product, qty, onAdd, onRemove }: Props) {
       </div>
       <div className="card__body">
         <div className="card__name">{product.name}</div>
+        {product.description && <div className="card__description">{product.description}</div>}
         <div className="card__price">{money(product.price)} so‘m</div>
         <div className="card__controls">
           {qty > 0 ? (

@@ -77,6 +77,26 @@ body {
   cursor: pointer;
 }
 
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 14px 14px;
+  color: var(--hint);
+  font-size: 13px;
+}
+
+.category-filter select {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--hint) 25%, transparent);
+  border-radius: 10px;
+  background: var(--secondary);
+  color: var(--text);
+  font-size: 14px;
+}
+
 /* ---------------- Mahsulotlar grid ---------------- */
 .grid {
   display: grid;
@@ -148,6 +168,17 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.card__description {
+  margin-top: 4px;
+  color: var(--hint);
+  font-size: 12px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .card__price {

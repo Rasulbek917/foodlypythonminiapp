@@ -9,6 +9,7 @@ import { getWebApp } from './telegram'
 export default function App() {
   const [products, setProducts] = useState<Product[]>([])
   const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('all')
   const [cart, setCart] = useState<Record<number, number>>({})
   const [submitting, setSubmitting] = useState(false)
 
@@ -16,15 +17,28 @@ export default function App() {
     const wa = getWebApp()
     wa?.ready()
     wa?.expand()
-    fetchProducts().then(setProducts)
+    const refreshProducts = () => fetchProducts().then(setProducts)
+    refreshProducts()
+    window.addEventListener('focus', refreshProducts)
+    document.addEventListener('visibilitychange', refreshProducts)
+    return () => {
+      window.removeEventListener('focus', refreshProducts)
+      document.removeEventListener('visibilitychange', refreshProducts)
+    }
   }, [])
+
+  const categories = useMemo(
+    () => [...new Set(products.map((p) => p.category).filter(Boolean))] as string[],
+    [products],
+  )
 
   const filtered = useMemo(
     () => products.filter((p) =>
       
-      p.name.toLowerCase().includes(query.trim().toLowerCase()),
+      p.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+      (category === 'all' || p.category === category),
     ),
-    [products, query],
+    [products, query, category],
   )
   const cartItems: CartItem[] = useMemo(
     () =>
@@ -85,6 +99,16 @@ export default function App() {
       </header>
 
       <SearchBar value={query} onChange={setQuery} />
+
+      {categories.length > 0 && (
+        <label className="category-filter">
+          <span>Kategoriya</span>
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="all">Barchasi</option>
+            {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </label>
+      )}
 
       <div className="grid">
         {filtered.map((p) => (
