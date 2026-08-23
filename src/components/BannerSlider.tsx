@@ -8,12 +8,13 @@ interface Props {
 export default function BannerSlider({ banners = DEMO_BANNERS }: Props) {
   const [index, setIndex] = useState(0)
 
-  if (banners.length === 0) return null
-
   useEffect(() => {
+    if (banners.length === 0) return undefined
     const t = setInterval(() => setIndex((i) => (i + 1) % banners.length), 4000)
     return () => clearInterval(t)
   }, [banners.length])
+
+  if (banners.length === 0) return null
 
   return (
     <div className="banner">
