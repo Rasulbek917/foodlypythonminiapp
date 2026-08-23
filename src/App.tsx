@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { fetchBanners, fetchProducts } from './api'
-import BannerSlider from './components/BannerSlider'
+import { fetchProducts } from './api'
 import CartBar from './components/CartBar'
 import ProductCard from './components/ProductCard'
 import SearchBar from './components/SearchBar'
-import type { Banner, CartItem, OrderData, Product } from './types'
+import type { CartItem, OrderData, Product } from './types'
 import { getWebApp } from './telegram'
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([])
-  const [banners, setBanners] = useState<Banner[]>([])
   const [query, setQuery] = useState('')
   const [cart, setCart] = useState<Record<number, number>>({})
   const [submitting, setSubmitting] = useState(false)
@@ -19,7 +17,6 @@ export default function App() {
     wa?.ready()
     wa?.expand()
     fetchProducts().then(setProducts)
-    fetchBanners().then(setBanners)
   }, [])
 
   const filtered = useMemo(
@@ -84,10 +81,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>🥘 Oshxona</h1>
+        <h1>Restaurant</h1>
       </header>
 
-      <BannerSlider banners={banners} />
       <SearchBar value={query} onChange={setQuery} />
 
       <div className="grid">

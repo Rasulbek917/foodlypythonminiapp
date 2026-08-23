@@ -9,6 +9,7 @@ interface Props {
 
 export default function CartBar({ items, submitting, onSubmit }: Props) {
   const total = items.reduce((s, i) => s + i.price * i.qty, 0)
+  const courierFee = total >= 200000 ? 0 : 35000
   const count = items.reduce((s, i) => s + i.qty, 0)
 
   return (
@@ -17,7 +18,8 @@ export default function CartBar({ items, submitting, onSubmit }: Props) {
         {count > 0 ? (
           <>
             <span className="cartbar__count">{count} ta mahsulot</span>
-            <span className="cartbar__total">💰 {money(total)} so‘m</span>
+            <span className="cartbar__delivery">🚚 {courierFee === 0 ? 'Tekin' : `${money(courierFee)} so‘m`}</span>
+            <span className="cartbar__total">💰 {money(total + courierFee)} so‘m</span>
           </>
         ) : (
           <span className="cartbar__empty">🛒 Savat bo‘sh</span>
