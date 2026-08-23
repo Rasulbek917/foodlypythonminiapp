@@ -10,7 +10,6 @@ import { getWebApp } from './telegram'
 export default function App() {
   const [products, setProducts] = useState<Product[]>([])
   const [banners, setBanners] = useState<Banner[]>([])
-  const [category, setCategory] = useState('Barchasi')
   const [query, setQuery] = useState('')
   const [cart, setCart] = useState<Record<number, number>>({})
   const [submitting, setSubmitting] = useState(false)
@@ -25,12 +24,11 @@ export default function App() {
 
   const filtered = useMemo(
     () => products.filter((p) =>
-      (category === 'Barchasi' || p.category === category) &&
+      
       p.name.toLowerCase().includes(query.trim().toLowerCase()),
     ),
-    [products, query, category],
+    [products, query],
   )
-
   const cartItems: CartItem[] = useMemo(
     () =>
       products
@@ -91,14 +89,6 @@ export default function App() {
 
       <BannerSlider banners={banners.length ? banners : undefined} />
       <SearchBar value={query} onChange={setQuery} />
-
-      <div className="categories">
-        {['Barchasi', ...new Set(products.map((p) => p.category || 'Boshqa'))].map((item) => (
-          <button key={item} className={category === item ? 'category category--active' : 'category'} onClick={() => setCategory(item)}>
-            {item}
-          </button>
-        ))}
-      </div>
 
       <div className="grid">
         {filtered.map((p) => (
