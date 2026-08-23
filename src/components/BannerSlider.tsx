@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { DEMO_BANNERS } from '../api'
 
 interface Props {
-  banners?: { title: string; subtitle: string; gradient: string }[]
+  banners?: { title: string; subtitle: string; gradient: string; photo_url?: string | null }[]
 }
 
 export default function BannerSlider({ banners = DEMO_BANNERS }: Props) {
@@ -19,7 +19,11 @@ export default function BannerSlider({ banners = DEMO_BANNERS }: Props) {
         <div
           key={i}
           className={`banner__slide ${i === index ? 'banner__slide--active' : ''}`}
-          style={{ background: b.gradient }}
+          style={{
+            background: b.photo_url
+              ? `linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)), url(${b.photo_url}) center / cover`
+              : b.gradient,
+          }}
         >
           <div className="banner__title">{b.title}</div>
           <div className="banner__subtitle">{b.subtitle}</div>

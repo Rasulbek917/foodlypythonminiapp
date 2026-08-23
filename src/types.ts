@@ -19,4 +19,5 @@ export interface Banner {
   title: string
   subtitle: string
   gradient: string
+  photo_url?: string | null
 }
